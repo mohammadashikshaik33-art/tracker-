@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JEE Tracker v2 - Cinematic System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+<body>
+    <div class="video-background-container">
+        <video id="bg-video" src="tracker_bg.mp4" muted playsinline preload="auto"></video>
+    </div>
+    <main class="scroll-container">
+        
+        <!-- SCENE 1: INTRO -->
+        <section class="scene" id="scene-intro">
+            <div class="glass-card">
+                <h1>JEE TRACKER v2</h1>
+                <p class="subtext">Focus system initializing...</p>
+                <button class="glow-btn">Start System</button>
+            </div>
+        </section>
+
+        <!-- SCENE 2: DASHBOARD CORE - ENHANCED -->
+        <section class="scene" id="scene-dashboard">
+            <div class="glass-card dashboard-container">
+                <h2>Dashboard Core</h2>
+                
+                <!-- Performance Metrics Grid -->
+                <div class="metrics-grid">
+                    <div class="metric-tile">
+                        <div class="metric-icon">⏱</div>
+                        <div class="metric-value" id="total-hours">0.0</div>
+                        <div class="metric-label">Total Hours</div>
+                    </div>
+                    <div class="metric-tile">
+                        <div class="metric-icon">🎯</div>
+                        <div class="metric-value" id="focus-rating">0</div>
+                        <div class="metric-label">Focus %</div>
+                    </div>
+                    <div class="metric-tile">
+                        <div class="metric-icon">📊</div>
+                        <div class="metric-value" id="target-remaining">100</div>
+                        <div class="metric-label">Target Days</div>
+                    </div>
+                    <div class="metric-tile">
+                        <div class="metric-icon">🔥</div>
+                        <div class="metric-value" id="streak-count">0</div>
+                        <div class="metric-label">Day Streak</div>
+                    </div>
+                </div>
+
+                <!-- Log Study Session Form -->
+                <div class="session-logger">
+                    <h3 class="section-title">Log Study Session</h3>
+                    <form id="session-form" class="study-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="session-subject">Subject</label>
+                                <select id="session-subject" required>
+                                    <option value="">Select Subject</option>
+                                    <option value="Physics">Physics</option>
+                                    <option value="Chemistry">Chemistry</option>
+                                    <option value="Mathematics">Mathematics</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="session-duration">Duration (hrs)</label>
+                                <input type="number" id="session-duration" step="0.5" min="0.5" max="12" placeholder="2.5" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="session-focus">Focus Rating</label>
+                                <div class="rating-selector">
+                                    <input type="radio" name="focus-rating" value="1" id="focus-1">
+                                    <label for="focus-1">1</label>
+                                    <input type="radio" name="focus-rating" value="2" id="focus-2">
+                                    <label for="focus-2">2</label>
+                                    <input type="radio" name="focus-rating" value="3" id="focus-3">
+                                    <label for="focus-3">3</label>
+                                    <input type="radio" name="focus-rating" value="4" id="focus-4">
+                                    <label for="focus-4">4</label>
+                                    <input type="radio" name="focus-rating" value="5" id="focus-5" checked>
+                                    <label for="focus-5">5</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="session-notes">Notes (optional)</label>
+                            <textarea id="session-notes" rows="2" placeholder="Topics covered, challenges faced..."></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">
+                            <span class="btn-text">Log Session</span>
+                            <span class="btn-pulse"></span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCENE 3: TODAY FOCUS ENGINE - ENHANCED -->
+        <section class="scene" id="scene-today-focus">
+            <div class="glass-card focus-container">
+                <h2>Today Focus Engine</h2>
+                
+                <!-- Subject-Based Task Checklist -->
+                <div class="task-checklist">
+                    <div class="subject-group">
+                        <div class="subject-header physics-header">
+                            <span class="subject-icon">⚡</span>
+                            <span class="subject-name">Physics</span>
+                        </div>
+                        <div class="task-items" id="physics-tasks"></div>
+                    </div>
+                    
+                    <div class="subject-group">
+                        <div class="subject-header chemistry-header">
+                            <span class="subject-icon">🧪</span>
+                            <span class="subject-name">Chemistry</span>
+                        </div>
+                        <div class="task-items" id="chemistry-tasks"></div>
+                    </div>
+                    
+                    <div class="subject-group">
+                        <div class="subject-header math-header">
+                            <span class="subject-icon">∑</span>
+                            <span class="subject-name">Mathematics</span>
+                        </div>
+                        <div class="task-items" id="math-tasks"></div>
+                    </div>
+                </div>
+
+                <!-- Pomodoro Timer -->
+                <div class="pomodoro-container">
+                    <h3 class="section-title">Pomodoro Timer</h3>
+                    <div class="timer-display">
+                        <div class="timer-ring">
+                            <svg viewBox="0 0 100 100" class="timer-svg">
+                                <circle cx="50" cy="50" r="45" class="timer-circle-bg"></circle>
+                                <circle cx="50" cy="50" r="45" class="timer-circle-progress" id="timer-progress"></circle>
+                            </svg>
+                            <div class="timer-time" id="timer-display">25:00</div>
+                        </div>
+                    </div>
+                    <div class="timer-controls">
+                        <button id="timer-start" class="timer-btn">Start</button>
+                        <button id="timer-pause" class="timer-btn" style="display:none;">Pause</button>
+                        <button id="timer-reset" class="timer-btn secondary">Reset</button>
+                    </div>
+                    <div class="timer-mode-select">
+                        <button class="mode-btn active" data-minutes="25">Focus</button>
+                        <button class="mode-btn" data-minutes="5">Break</button>
+                        <button class="mode-btn" data-minutes="15">Long Break</button>
+                    </div>
+                </div>
+
+                <!-- Add Task Input -->
+                <div class="add-task-section">
+                    <h3 class="section-title">Add New Task</h3>
+                    <div class="task-input-group">
+                        <select id="new-task-subject" class="task-subject-select">
+                            <option value="Physics">Physics</option>
+                            <option value="Chemistry">Chemistry</option>
+                            <option value="Mathematics">Mathematics</option>
+                        </select>
+                        <input type="text" id="new-task-input" placeholder="Enter task description..." class="task-input">
+                        <button id="add-task-btn" class="add-btn">+</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCENE 4: MERITS -->
+        <section class="scene" id="scene-merits">
+            <div class="glass-card">
+                <h2>Merits & Rewards</h2>
+                <p>Current Streak: <span class="accent-text">0 Days</span></p>
+            </div>
+        </section>
+
+        <!-- SCENE 5: STUDY TABLE PLANNER - ENHANCED -->
+        <section class="scene" id="scene-study-table">
+            <div class="glass-card table-container">
+                <h2>Study Table Planner</h2>
+                
+                <div class="schedule-table-wrapper">
+                    <table class="schedule-table">
+                        <thead>
+                            <tr>
+                                <th>Time Block</th>
+                                <th>Subject</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="schedule-body">
+                            <tr data-slot="0600">
+                                <td class="time-cell">06:00 - 08:00</td>
+                                <td>
+                                    <select class="subject-select" data-slot="0600">
+                                        <option value="">— Free —</option>
+                                        <option value="Physics">Physics</option>
+                                        <option value="Chemistry">Chemistry</option>
+                                        <option value="Mathematics">Mathematics</option>
+                                        <option value="Revision">Revision</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <span class="status-chip pending" data-slot="0600">Pending</span>
+                                </td>
+                                <td>
+                                    <button class="complete-btn" data-slot="0600">✓</button>
+                                </td>
+                            </tr>
+                            <tr data-slot="0800">
+                                <td class="time-cell">08:00 - 10:00</td>
+                                <td>
+                                    <select class="subject-select" data-slot="0800">
+                                        <option value="">— Free —</option>
+                                        <option value="Physics">Physics</option>
+                                        <option value="Chemistry">Chemistry</option>
+                                        <option value="Mathematics">Mathematics</option>
+                                        <option value="Revision">Revision</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <span class="status-chip pending" data-slot="0800">Pending</span>
+                                </td>
+                                <td>
+                                    <button class="complete-btn" data-slot="0800">✓</button>
+                                </td>
+                            </tr>
+                            <tr data-slot="1000">
+                                <td class="time-cell">10:00 - 12:00</td>
+                                <td>
+                                    <select class="subject-select" data-slot="1000">
+                                        <option value="">— Free —</option>
+                                        <option value="Physics">Physics</option>
+                                        <option value="Chemistry">Chemistry</option>
+                                        <option value="Mathematics">Mathematics</option>
+                                        <option value="Revision">Revision</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <span class="status-chip pending" data-slot="1000">Pending</span>
+                                </td>
+                                <td>
+                                    <button class="complete-btn" data-slot="1000">✓</button>
+                                </td>
+                            </tr>
+                            <tr data-slot="1400">
+                                <td class="time-cell">14:00 - 16:00</td>
+                                <td>
+                                    <select class="subject-select" data-slot="1400">
+                                        <option value="">— Free —</option>
+                                        <option value="Physics">Physics</option>
+                                        <option value="Chemistry">Chemistry</option>
+                                        <option value="Mathematics">Mathematics</option>
+                                        <option value="Revision">Revision</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <span class="status-chip pending" data-slot="1400">Pending</span>
+                                </td>
+                                <td>
+                                    <button class="complete-btn" data-slot="1400">✓</button>
+                                </td>
+                            </tr>
+                            <tr data-slot="1600">
+                                <td class="time-cell">16:00 - 18:00</td>
+                                <td>
+                                    <select class="subject-select" data-slot="1600">
+                                        <option value="">— Free —</option>
+                                        <option value="Physics">Physics</option>
+                                        <option value="Chemistry">Chemistry</option>
+                                        <option value="Mathematics">Mathematics</option>
+                                        <option value="Revision">Revision</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <span class="status-chip pending" data-slot="1600">Pending</span>
+                                </td>
+                                <td>
+                                    <button class="complete-btn" data-slot="1600">✓</button>
+                                </td>
+                            </tr>
+                            <tr data-slot="1800">
+                                <td class="time-cell">18:00 - 20:00</td>
+                                <td>
+                                    <select class="subject-select" data-slot="1800">
+                                        <option value="">— Free —</option>
+                                        <option value="Physics">Physics</option>
+                                        <option value="Chemistry">Chemistry</option>
+                                        <option value="Mathematics">Mathematics</option>
+                                        <option value="Revision">Revision</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <span class="status-chip pending" data-slot="1800">Pending</span>
+                                </td>
+                                <td>
+                                    <button class="complete-btn" data-slot="1800">✓</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCENE 6: VISUALIZATION -->
+        <section class="scene" id="scene-visualization">
+            <div class="glass-card">
+                <h2>Visualization Engine</h2>
+                <p>Dynamic trend paths active.</p>
+            </div>
+        </section>
+
+        <!-- SCENE 7: ANALYTICS -->
+        <section class="scene" id="scene-analytics">
+            <div class="glass-card">
+                <h2>Progress Analytics Core</h2>
+                <p>Syllabus accuracy metrics streaming.</p>
+            </div>
+        </section>
+
+        <!-- SCENE 8: HABIT TRACKING GRID - ENHANCED -->
+        <section class="scene" id="scene-habit-grid">
+            <div class="glass-card habit-container">
+                <h2>Habit Tracking Grid</h2>
+                
+                <div class="habit-legend">
+                    <div class="legend-item">
+                        <span class="legend-color study"></span>
+                        <span>Study</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color revision"></span>
+                        <span>Revision</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color exam"></span>
+                        <span>Exam Practice</span>
+                    </div>
+                </div>
+
+                <div class="habit-grid-wrapper">
+                    <div class="week-labels">
+                        <div class="week-label">Sun</div>
+                        <div class="week-label">Mon</div>
+                        <div class="week-label">Tue</div>
+                        <div class="week-label">Wed</div>
+                        <div class="week-label">Thu</div>
+                        <div class="week-label">Fri</div>
+                        <div class="week-label">Sat</div>
+                    </div>
+                    <div class="habit-matrix" id="habit-matrix">
+                        <!-- Generated dynamically by JS - 4 weeks x 7 days = 28 cells -->
+                    </div>
+                </div>
+
+                <div class="habit-controls">
+                    <div class="current-mode">
+                        <span class="mode-label">Current Mode:</span>
+                        <div class="mode-buttons">
+                            <button class="mode-toggle active" data-mode="study">Study</button>
+                            <button class="mode-toggle" data-mode="revision">Revision</button>
+                            <button class="mode-toggle" data-mode="exam">Exam</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCENE 9: WEEKLY SUMMARY -->
+        <section class="scene" id="scene-weekly-summary">
+            <div class="glass-card">
+                <h2>Weekly Summary</h2>
+                <p>System stabilization complete.</p>
+            </div>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
